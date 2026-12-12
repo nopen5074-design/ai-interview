@@ -1,0 +1,15 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Interview History - InterviewAI{% endblock %}
+{% block page_title %}My Interviews{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="filters">
+    <input id="history-search" type="search" placeholder="Search role or domain">
+    <select id="role-filter"><option value="">All roles</option>{% for role in roles %}<option>{{ role }}</option>{% endfor %}</select>
+    <select id="difficulty-filter"><option value="">All difficulties</option>{% for difficulty in difficulties %}<option>{{ difficulty }}</option>{% endfor %}</select>
+    <select id="sort-filter"><option value="recent">Most recent</option><option value="score">Highest score</option></select>
+  </div>
+  <div id="history-table" class="table-wrap"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}

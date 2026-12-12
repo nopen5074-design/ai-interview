@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin Dashboard - InterviewAI{% endblock %}
+{% block page_title %}Administrator Overview{% endblock %}
+{% block content %}
+<section class="stats-grid">
+  <article><span>Total users</span><b>{{ stats.users }}</b></article>
+  <article><span>Total interviews</span><b>{{ stats.interviews }}</b></article>
+  <article><span>Questions</span><b>{{ stats.questions }}</b></article>
+  <article><span>Average score</span><b>{{ "%.1f"|format(stats.average) }}</b></article>
+</section>
+<section class="dashboard-grid">
+  <article class="card"><h2>Manage Users</h2><p>Review registered candidates and their interview activity.</p><a class="btn btn-primary" href="/admin/users">Open Users</a></article>
+  <article class="card"><h2>Manage Questions</h2><p>Add, edit and remove interview questions.</p><a class="btn btn-primary" href="/admin/questions">Open Questions</a></article>
+  <article class="card"><h2>Reports</h2><p>View database-driven system statistics.</p><a class="btn btn-primary" href="/admin/reports">Open Reports</a></article>
+</section>
+{% endblock %}

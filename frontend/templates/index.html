@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}InterviewAI - Practise Smarter{% endblock %}
+{% block body %}
+<nav class="nav">
+  <a class="brand" href="/">Interview<span>AI</span></a>
+  <div class="nav-links"><a href="#features">Features</a><a href="#how">How It Works</a><a href="#about">About</a></div>
+  <div class="nav-actions"><a href="/login" class="btn btn-ghost">Login</a><a href="/register" class="btn btn-primary">Get Started</a></div>
+</nav>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">Personal interview coach</span>
+      <h1>Practice Smarter.<br><span>Interview Better.</span><br>Get Hired With Confidence.</h1>
+      <p>Your personal AI-powered interview preparation platform. Practise realistic interviews, receive instant feedback and improve your professional skills.</p>
+      <div class="hero-actions"><a class="btn btn-primary btn-lg" href="/register">Start Free Interview</a><a class="btn btn-secondary btn-lg" href="#features">Explore Features</a></div>
+      <div class="proof"><span>Rule-based NLP evaluation</span><span>Real SQLite records</span><span>Private & secure</span></div>
+    </div>
+    <div class="hero-preview">
+      <div class="preview-top"><span class="live-dot"></span><span>Live mock interview</span><b>02:48</b></div>
+      <div class="preview-body">
+        <div class="avatar">AI</div>
+        <div><small>AI INTERVIEWER</small><p>Can you explain the difference between a list and a tuple in Python?</p></div>
+      </div>
+      <div class="answer-preview">A list is mutable, while a tuple is immutable...</div>
+      <div class="score-preview"><span>Relevance <b>9.2</b></span><span>Clarity <b>8.7</b></span><span>Completeness <b>8.4</b></span></div>
+    </div>
+  </section>
+  <section id="features" class="section">
+    <span class="eyebrow">Built for progress</span><h2>Everything you need to interview with confidence.</h2>
+    <div class="feature-grid">
+      <article><b>01</b><h3>Role-Based Interviews</h3><p>Practise with questions tailored to your target role.</p></article>
+      <article><b>02</b><h3>AI Answer Evaluation</h3><p>Automated relevance, clarity and completeness scoring.</p></article>
+      <article><b>03</b><h3>Personalized Feedback</h3><p>Actionable suggestions based on your submitted answer.</p></article>
+      <article><b>04</b><h3>Technical & HR Practice</h3><p>Prepare across technical, HR and behavioural interviews.</p></article>
+      <article><b>05</b><h3>Interview History</h3><p>Review every saved response and complete report.</p></article>
+      <article><b>06</b><h3>Performance Analytics</h3><p>Track real score trends and skill breakdowns.</p></article>
+    </div>
+  </section>
+  <section id="how" class="section how">
+    <span class="eyebrow">Simple workflow</span><h2>Four steps to better interviews.</h2>
+    <div class="steps">
+      <div><b>1</b><h3>Create your account</h3><p>Set up your private candidate profile.</p></div>
+      <div><b>2</b><h3>Select your setup</h3><p>Choose role, domain, category and difficulty.</p></div>
+      <div><b>3</b><h3>Answer questions</h3><p>Complete five realistic interview questions.</p></div>
+      <div><b>4</b><h3>Review & improve</h3><p>Receive feedback and track your progress.</p></div>
+    </div>
+  </section>
+</main>
+<footer id="about"><div><a class="brand" href="/">Interview<span>AI</span></a><p>A complete academic and practical interview preparation system.</p></div><div><b>Product</b><a href="#features">Features</a><a href="#how">How It Works</a></div><div><b>Legal</b><a href="#">Privacy Policy</a><a href="#">Terms & Conditions</a></div></footer>
+{% endblock %}

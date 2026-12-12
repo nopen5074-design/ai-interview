@@ -1,0 +1,15 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Analytics - InterviewAI{% endblock %}
+{% block page_title %}Performance Analytics{% endblock %}
+{% block content %}
+<section id="analytics-empty" class="empty card hidden"><b>No performance data yet</b><p>Complete an interview to see real score trends and skill comparisons.</p><a class="btn btn-primary" href="/interview/setup">Start Interview</a></section>
+<section id="analytics-content" class="analytics-grid hidden">
+  <article class="card wide"><h2>Score progression</h2><canvas id="score-chart"></canvas></article>
+  <article class="card"><h2>Skill breakdown</h2><canvas id="skill-chart"></canvas></article>
+  <article class="card wide"><h2>Performance insights</h2><div id="insights"></div></article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+{% endblock %}

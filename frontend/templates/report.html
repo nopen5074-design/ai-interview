@@ -1,0 +1,30 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Interview Report - InterviewAI{% endblock %}
+{% block page_title %}Your Interview Is Completed!{% endblock %}
+{% block content %}
+{% set interview = report.interview %}
+<section class="report-hero card">
+  <div><span class="eyebrow">Final interview report</span><h2>{{ interview.job_role }} · {{ interview.domain }}</h2><p>{{ interview.category }} · {{ interview.difficulty }} · {{ interview.date[:10] }}</p></div>
+  <div class="score-ring"><b>{{ "%.1f"|format(report.total_score) }}</b><span>Overall score</span></div>
+</section>
+<section class="stats-grid report-stats">
+  {% set rel = (report.questions | map(attribute='relevance_score') | list) %}
+  {% set cla = (report.questions | map(attribute='clarity_score') | list) %}
+  {% set com = (report.questions | map(attribute='completeness_score') | list) %}
+  <article><span>Relevance</span><b>{{ "%.1f"|format(rel|sum / rel|length) }}</b></article>
+  <article><span>Clarity</span><b>{{ "%.1f"|format(cla|sum / cla|length) }}</b></article>
+  <article><span>Completeness</span><b>{{ "%.1f"|format(com|sum / com|length) }}</b></article>
+</section>
+<section class="card">
+  <h2>Detailed question analysis</h2>
+  {% for q in report.questions %}
+  <article class="analysis-item">
+    <h3>Question {{ loop.index }}: {{ q.question_text }}</h3>
+    <p class="answer-text">{{ q.answer_text }}</p>
+    <div class="mini-scores"><span>Relevance {{ q.relevance_score }}</span><span>Clarity {{ q.clarity_score }}</span><span>Completeness {{ q.completeness_score }}</span></div>
+    <p><b>Automated suggestion:</b> {{ q.suggestions }}</p>
+  </article>
+  {% endfor %}
+</section>
+<div class="report-actions"><a class="btn btn-secondary" href="/history">View Interview History</a><a class="btn btn-ghost" href="/dashboard">Back to Dashboard</a><a class="btn btn-primary" href="/interview/setup">Start Another Interview</a></div>
+{% endblock %}

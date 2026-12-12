@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage Users - InterviewAI{% endblock %}
+{% block page_title %}Manage Users{% endblock %}
+{% block content %}
+<section class="card"><input id="user-search" type="search" placeholder="Search users"><div id="users-table" class="table-wrap"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

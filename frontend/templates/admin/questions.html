@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block title %}Manage Questions - InterviewAI{% endblock %}
+{% block page_title %}Manage Questions{% endblock %}
+{% block content %}
+<section class="card">
+  <form id="question-form" class="question-form">
+    <input type="hidden" name="question_id">
+    <label>Job Role<select name="job_role" required>{% for role in roles %}<option>{{ role }}</option>{% endfor %}</select></label>
+    <label>Domain<select name="domain" required>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
+    <label>Category<select name="category" required>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
+    <label>Difficulty<select name="difficulty" required>{% for difficulty in difficulties %}<option>{{ difficulty }}</option>{% endfor %}</select></label>
+    <label class="wide">Question<textarea name="question_text" required></textarea></label>
+    <label class="wide">Expected keywords<input name="keywords" required placeholder="keyword1 keyword2"></label>
+    <button class="btn btn-primary" type="submit">Save Question</button><button id="reset-question" class="btn btn-ghost" type="button">Reset</button>
+  </form>
+</section>
+<section class="card"><div id="questions-table" class="table-wrap"></div></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

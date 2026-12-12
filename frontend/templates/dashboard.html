@@ -1,0 +1,34 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Dashboard - InterviewAI{% endblock %}
+{% block page_title %}Welcome back, {{ user.name }}{% endblock %}
+{% block content %}
+<section class="stats-grid">
+  <article><span>Total interviews</span><b>{{ stats.total }}</b><small>Completed sessions</small></article>
+  <article><span>Average score</span><b>{{ "%.1f"|format(stats.average) }}</b><small>Out of 10</small></article>
+  <article><span>Highest score</span><b>{{ "%.1f"|format(stats.highest) }}</b><small>Personal best</small></article>
+</section>
+<section class="card resume-card">
+  <div class="card-heading"><div><span class="eyebrow">Resume profile</span><h2>Personalize your interview</h2></div><span id="resume-status" class="status">Loading...</span></div>
+  <form id="resume-form" enctype="multipart/form-data">
+    <input type="file" name="resume" accept=".pdf,.docx,.txt" required>
+    <button class="btn btn-primary" type="submit">Upload Resume</button>
+  </form>
+  <div id="resume-details" class="resume-details"></div>
+  <div id="resume-actions" class="resume-actions hidden">
+    <a class="btn btn-primary" href="/interview/setup?resume=1">Generate Personalized Interview</a>
+    <button id="delete-resume" class="btn btn-ghost" type="button">Delete Resume</button>
+  </div>
+</section>
+<section class="dashboard-grid">
+  <article class="card wide">
+    <div class="card-heading"><div><span class="eyebrow">Recent activity</span><h2>Your interviews</h2></div><a href="/history">View all</a></div>
+    {% if recent %}
+    <div class="table-wrap"><table><thead><tr><th>Role</th><th>Domain</th><th>Score</th><th>Status</th></tr></thead><tbody>
+      {% for row in recent %}<tr><td>{{ row.job_role }}</td><td>{{ row.domain }}</td><td>{{ row.total_score or "—" }}</td><td><span class="status {{ row.status }}">{{ row.status }}</span></td></tr>{% endfor %}
+    </tbody></table></div>
+    {% else %}<div class="empty"><b>No interviews yet</b><p>Start your first mock interview to create real performance data.</p><a class="btn btn-primary" href="/interview/setup">Start Interview</a></div>{% endif %}
+  </article>
+  <article class="card"><span class="eyebrow">Next step</span><h2>Ready to practise?</h2><p>Choose a role and domain to begin a five-question mock interview.</p><a class="btn btn-primary" href="/interview/setup">Configure Interview</a></article>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/resume.js') }}"></script>{% endblock %}

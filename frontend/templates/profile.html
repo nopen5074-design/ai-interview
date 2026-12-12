@@ -1,0 +1,13 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Profile - InterviewAI{% endblock %}
+{% block page_title %}My Profile{% endblock %}
+{% block content %}
+<form id="profile-form" class="card profile-form">
+  <span class="eyebrow">Candidate details</span><h2>Profile settings</h2>
+  <label>Full name<input name="name" value="{{ user.name }}" required></label>
+  <label>Email address<input value="{{ user.email }}" disabled></label>
+  <label>Preferred role<select name="preferred_role"><option value="">No preference</option>{% for role in roles %}<option {% if user.preferred_role==role %}selected{% endif %}>{{ role }}</option>{% endfor %}</select></label>
+  <button class="btn btn-primary" type="submit">Save Changes</button>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/profile.js') }}"></script>{% endblock %}

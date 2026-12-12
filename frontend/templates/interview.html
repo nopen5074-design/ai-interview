@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Live Interview - InterviewAI{% endblock %}
+{% block body_class %}interview-page{% endblock %}
+{% block body %}
+<header class="interview-header">
+  <a class="brand" href="/dashboard">Interview<span>AI</span></a>
+  <div><b>{{ interview.job_role }}</b><span>{{ interview.domain }} · {{ interview.difficulty }}</span></div>
+  <div id="timer">00:00</div>
+</header>
+<main class="interview-shell" data-interview="{{ interview.interview_id }}">
+  <div class="progress"><span id="progress-bar"></span></div>
+  <section class="interview-card">
+    <div class="interviewer"><div class="avatar">AI</div><div><small>AI INTERVIEWER</small><div id="question-meta" class="question-meta"><span id="question-category"></span><span id="question-difficulty"></span><span id="question-source"></span></div><h2 id="question-text"></h2></div></div>
+    <div class="candidate">
+      <label for="answer">Your response</label>
+      <textarea id="answer" placeholder="Type your answer here..." rows="10"></textarea>
+      <div class="answer-meta"><span id="word-count">0 words</span><button id="clear-answer" type="button">Clear Answer</button></div>
+      <button id="submit-answer" class="btn btn-primary" type="button">Submit Answer</button>
+    </div>
+  </section>
+  <aside id="evaluation" class="evaluation-card hidden">
+    <span class="eyebrow">Answer evaluation</span><h2>Here’s your feedback</h2>
+    <div class="scores"><span>Relevance <b id="score-relevance"></b></span><span>Clarity <b id="score-clarity"></b></span><span>Completeness <b id="score-completeness"></b></span></div>
+    <p id="feedback"></p><button id="next-question" class="btn btn-primary">Next Question</button>
+  </aside>
+</main>
+<script id="questions-data" type="application/json">{{ questions|tojson }}</script>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/interview.js') }}"></script>{% endblock %}

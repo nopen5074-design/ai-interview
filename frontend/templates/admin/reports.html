@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}
+{% block title %}Admin Reports - InterviewAI{% endblock %}
+{% block page_title %}System Reports{% endblock %}
+{% block content %}
+<section id="report-stats" class="stats-grid"></section>
+<section class="card"><h2>Database report</h2><p>All values on this page are calculated directly from saved SQLite records.</p></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/admin.js') }}"></script>{% endblock %}

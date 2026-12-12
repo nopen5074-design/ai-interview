@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/admin">Interview<span>AI</span></a>
+    <nav><a href="/admin">Overview</a><a href="/admin/users">Manage Users</a><a href="/admin/questions">Manage Questions</a><a href="/admin/reports">Reports</a></nav>
+    <button id="logout" class="logout">Logout</button>
+  </aside>
+  <main class="app-main"><header class="app-header"><button class="menu-toggle">☰</button><div><small>ADMINISTRATOR</small><h1>{% block page_title %}{% endblock %}</h1></div></header>{% block content %}{% endblock %}</main>
+</div>
+{% endblock %}

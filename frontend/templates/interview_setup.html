@@ -1,0 +1,18 @@
+{% extends "dashboard_base.html" %}
+{% block title %}Start Interview - InterviewAI{% endblock %}
+{% block page_title %}Configure your interview{% endblock %}
+{% block content %}
+<form id="setup-form" class="setup-grid">
+  <section class="card setup-controls">
+    <label>Job Role<input name="job_role" list="role-options" placeholder="Select or enter a custom role" required><datalist id="role-options">{% for role in roles %}<option value="{{ role }}">{% endfor %}</datalist></label>
+    <label>Professional Domain<select name="domain" required><option value="">Select domain</option>{% for domain in domains %}<option>{{ domain }}</option>{% endfor %}</select></label>
+    <label>Interview Type<select name="interview_type" required><option value="">Select interview type</option>{% for category in categories %}<option>{{ category }}</option>{% endfor %}</select></label>
+    <label>Difficulty<select name="difficulty" required><option value="">Select difficulty</option>{% for difficulty in difficulties %}<option>{{ difficulty }}</option>{% endfor %}</select></label>
+    <label>Number of Questions<select name="count" required><option value="5">5 questions</option><option value="6">6 questions</option><option value="7">7 questions</option><option value="8">8 questions</option><option value="9">9 questions</option><option value="10">10 questions</option></select></label>
+    <label>Interview Duration<select name="duration" required><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option></select></label>
+    <input type="hidden" name="resume_id" id="resume-id">
+  </section>
+  <aside class="card setup-summary"><span class="eyebrow">Interview summary</span><h2>A personalized interview session.</h2><dl><dt>Resume</dt><dd id="resume-summary">Not selected</dd><dt>Questions</dt><dd id="question-summary">5</dd><dt>Evaluation</dt><dd>Rule-based NLP</dd></dl><div id="generation-status" class="generation-status" aria-live="polite">Questions will be generated from your resume and job role.</div><div id="question-preview" class="question-preview"></div><button id="start-interview" class="btn btn-primary btn-block" type="submit">Start Interview</button></aside>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/setup.js') }}"></script>{% endblock %}
